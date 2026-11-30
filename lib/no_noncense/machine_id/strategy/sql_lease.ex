@@ -213,8 +213,8 @@ if Code.ensure_loaded?(Ecto.Migration) do
       if direction() == :up do
         flush()
         epoch = ~U[1970-01-01 00:00:00.000000Z]
-        rows = for id <- 0..511, do: %{id: id, lock_version: 0, expires_at: epoch}
-        repo().insert_all(table_name, rows)
+        rows = for id <- 0..511, do: %{id: id, expires_at: epoch}
+        repo().insert_all(table_name, rows, log: false)
       end
     end
 
